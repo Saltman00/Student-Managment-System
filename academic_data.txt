@@ -1,0 +1,4 @@
+[STUDENT]
+10
+arda
+0.00

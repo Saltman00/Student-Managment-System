@@ -1,0 +1,55 @@
+# Project: Project1
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = system_managment.o main.o students.o courses.o sorting.o heap.o stack.o queue.o file_io.o benchmarkc.o
+LINKOBJ  = system_managment.o main.o students.o courses.o sorting.o heap.o stack.o queue.o file_io.o benchmarkc.o
+LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc
+INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = Project1.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+system_managment.o: system_managment.c
+	$(CC) -c system_managment.c -o system_managment.o $(CFLAGS)
+
+main.o: main.c
+	$(CC) -c main.c -o main.o $(CFLAGS)
+
+students.o: students.c
+	$(CC) -c students.c -o students.o $(CFLAGS)
+
+courses.o: courses.c
+	$(CC) -c courses.c -o courses.o $(CFLAGS)
+
+sorting.o: sorting.c
+	$(CC) -c sorting.c -o sorting.o $(CFLAGS)
+
+heap.o: heap.c
+	$(CC) -c heap.c -o heap.o $(CFLAGS)
+
+stack.o: stack.c
+	$(CC) -c stack.c -o stack.o $(CFLAGS)
+
+queue.o: queue.c
+	$(CC) -c queue.c -o queue.o $(CFLAGS)
+
+file_io.o: file_io.c
+	$(CC) -c file_io.c -o file_io.o $(CFLAGS)
+
+benchmarkc.o: benchmarkc.c
+	$(CC) -c benchmarkc.c -o benchmarkc.o $(CFLAGS)
